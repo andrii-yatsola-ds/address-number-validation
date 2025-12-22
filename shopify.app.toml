@@ -12,9 +12,15 @@ include_config_on_deploy = true
 [webhooks]
 api_version = "2026-01"
 
+# Subscribe to orders/updated webhook to receive order update notifications
+[[webhooks.subscriptions]]
+topics = ["orders/updated"]
+uri = "/webhooks/orders/updated"
+# Include only the shipping_address.address1 field to reduce payload size
+include_fields = ["id", "shipping_address.address1", "shipping_address", "updated_at"]
+
 [access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = ""
+scopes = "write_products, read_orders"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
