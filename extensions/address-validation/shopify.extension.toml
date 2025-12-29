@@ -17,7 +17,7 @@ uid = "bf34a3ce-1da4-9c2e-dc79-e2ee4cd7539fe62fc738"
 
 [[extensions.targeting]]
 module = "./src/Checkout.jsx"
-target = "purchase.checkout.block.render"
+target = "purchase.checkout.delivery-address.render-after"
 
 [extensions.capabilities]
 # Gives your extension access to directly query Shopify’s storefront API.
@@ -44,9 +44,45 @@ api_access = true
 # your extension. Learn more:
 # https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#settings-definition
 
-# [extensions.settings]
-# [[extensions.settings.fields]]
-# key = "banner_title"
-# type = "single_line_text_field"
-# name = "Banner title"
-# description = "Enter a title for the banner"
+[extensions.settings]
+[[extensions.settings.fields]]
+key = "banner_message"
+type = "single_line_text_field"
+name = "Banner message"
+description = "The warning message displayed in the banner when house number is missing"
+
+[[extensions.settings.fields]]
+key = "heading_text"
+type = "single_line_text_field"
+name = "Heading text"
+description = "The heading text displayed above the input field"
+
+[[extensions.settings.fields]]
+key = "field_label"
+type = "single_line_text_field"
+name = "Field label"
+description = "The label for the house/building number input field"
+
+[[extensions.settings.fields]]
+key = "field_placeholder"
+type = "single_line_text_field"
+name = "Field placeholder"
+description = "The placeholder text for the house/building number input field"
+
+[[extensions.settings.fields]]
+key = "button_text"
+type = "single_line_text_field"
+name = "Button text"
+description = "The text displayed on the 'Add to address' button"
+
+[[extensions.settings.fields]]
+key = "examples_heading"
+type = "single_line_text_field"
+name = "Examples heading"
+description = "The text displayed before the example addresses"
+
+[[extensions.settings.fields]]
+key = "example_addresses"
+type = "multi_line_text_field"
+name = "Example addresses"
+description = "List of example addresses (one per line) to display to customers"
